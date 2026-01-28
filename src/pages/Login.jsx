@@ -7,10 +7,17 @@ export default function Login() {
   const [errorMsg, setErrorMsg] = useState("");
   const navigate = useNavigate();
 
+  // 🔥 ENV-BASED API SWITCH
+  const API_URL =
+    import.meta.env.MODE === "production"
+      ? "/api/login" // Vercel
+      : "/login";    // Local (Vite proxy)
+
   async function submitForm(e) {
     e.preventDefault();
+    setErrorMsg("");
 
-    const response = await fetch("/login", {
+    const response = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username, password }),
@@ -39,6 +46,7 @@ export default function Login() {
           className="w-full border p-2 rounded mb-4"
           value={username}
           onChange={e => setUsername(e.target.value)}
+          required
         />
 
         <input
@@ -47,6 +55,7 @@ export default function Login() {
           className="w-full border p-2 rounded mb-4"
           value={password}
           onChange={e => setPassword(e.target.value)}
+          required
         />
 
         {errorMsg && (
