@@ -88,7 +88,7 @@ export default function Dashboard() {
 
       {/* ---------------- TOP BAR ---------------- */}
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-slate-800">Dashboard</h1>
+        <h1 className="text-3xl font-bold text-slate-800">Mobile App Dashboard</h1>
 
         <div className="flex items-center gap-3 bg-white px-4 py-2 rounded-xl shadow">
           <div className="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center font-semibold">
